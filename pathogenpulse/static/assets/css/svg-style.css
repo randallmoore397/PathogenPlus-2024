@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* height: 100vh;
+    display: flex; */
+    height: inherit;
+    justify-content: inherit;
+    align-items: inherit;
+    position: inherit;
+    overflow: inherit;
+    background-color: #f3f4f6;
+    background-image: url('../../assets/svg/syringe.svg'), url('../../assets/svg/syringe.svg'), url('../../assets/svg/syringe.svg'), url('../../assets/svg/syringe.svg'), url('../../assets/svg/syringe.svg'), url('../../assets/svg/syringe.svg'), url('../../assets/svg/pathogen.svg'), url('../../assets/svg/pathogen.svg'), url('../../assets/svg/pathogen.svg'), url('../../assets/svg/pathogen.svg'), url('../../assets/svg/pathogen.svg'), url('../../assets/svg/pathogen.svg');
+    background-size: 50px, 50px, 50px, 50px, 50px, 50px, 50px, 50px, 50px, 50px, 50px, 50px;
+    background-repeat: no-repeat;
+    background-position: 10% 10%, 30% 20%, 50% 30%, 70% 40%, 90% 50%, 10% 70%, 20% 30%, 40% 50%, 60% 70%, 80% 90%, 20% 80%, 60% 10%;
+    /* opacity: 95%; */
+}
+
+
+/* .login-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+} */

@@ -1,0 +1,23 @@
+(1) I have a Flask application that uses Flask-WTFform to create and render forms.
+How do I Hide certain form field if a certain option if selected from a select field?
+However when validating the form this shouldn't throw "Data required" error
+
+
+(2) What are all the possible medical specialties a hospital or clinic can offer. 
+I want this to be a select field, where users can choose multiple mecical spacialities their hospital or clinic is offering.
+
+
+(3) How to also make it so that password users create during registration has
+both lowercase, uppercase, Number and are atleast 8 characters long password?
+
+
+(i) Find another pathogen svg images
+(ii) background images for my login page like that of Whatsapp background chat images
+
+1. Create account for Doctors and Nurses etc. from admin account.
+
+2. Fix dashboard for Doctors and Nurses
+
+3. Fix Dashboard for Government and Ngos
+
+4. Have active sidebar content set as active and expanded also.

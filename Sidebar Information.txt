@@ -1,0 +1,55 @@
+Sidebar Information
+
+Users
+Financial
+Reports
+My Account
+Settings
+
+
+Healthcare Providers
+-Hospitals
+-Clinics
+-Pharmacies
+
+Data analysis
+-Data Integration
+-Pattern Recognition
+-Anomaly Detection
+-Predictive Analytics
+
+
+Real-time alerts
+-Disease Detection
+-Geographic Targeting
+-Severity Levels
+-Information Sharing
+
+
+Telemedicine
+-Telemetry Data Entry
+-Telemetry Results
+
+
+Laboratory Test
+-Test Data Entry
+-Laboratory Test Results
+
+Doctors
+
+Reporting & Analytics
+-Data Visualization
+-Predictive Analytics
+-Case Management
+
+
+Women & Children
+- Virtual consultations
+- Symptom Tracking
+- Prescriptions
+
+
+Medical Referral
+
+
+

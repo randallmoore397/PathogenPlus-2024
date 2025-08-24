@@ -1,0 +1,575 @@
+{% extends "provider/hospital-admin-layout.html" %} {% block content %}
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Profile</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item">Users</li>
+                <li class="breadcrumb-item active">Profile</li>
+            </ol>
+        </nav>
+    </div>
+    <!-- End Page Title -->
+
+    <section class="section profile">
+        <div class="row">
+
+
+            <div class="col-xl-7">
+                <div class="card">
+                    <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
+
+                        {% if current_user.profile_picture %}
+                        <img src="{{url_for('static',filename='assets/img/' + current_user.profile_picture)}}" alt="Profile" class="rounded-circle"> {% else %}
+                        <img src="{{url_for('static',filename='assets/img/' + 'default-profile.jpg')}}" alt="Profile" class="rounded-circle"> {% endif %}
+                        <h2>{{current_user.first_name}} {{current_user.middle_name}} {{current_user.last_name}}</h2>
+                        <h3>Web Designer</h3>
+                        <div class="social-links mt-2">
+                            <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                        <div class="col-md-8 col-lg-9 text-center">
+                            <div class="pt-2">
+                                <a href="#" class="btn btn-primary btn-sm" title="Upload new profile image"><i class="bi bi-camera-fill"></i></a>
+                                <span class="btn btn-danger btn-sm"><a href="#" class="text-white" title="Remove my profile image"><i class="bi bi-trash"></i></a></span>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body pt-3">
+                        <!-- Bordered Tabs -->
+                        <ul class="nav nav-tabs nav-tabs-bordered">
+
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview">Overview</button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">Edit Profile</button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-settings">Settings</button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">Change Password</button>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content pt-2">
+
+                            <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                                <h6 class="label m-0 pb-1 pt-2"><i class="ri ri-file-copy-line"></i> Account ID Number: <span class="text-danger"> {{current_user.providers_user.hospital_id}}</span>
+                                </h6>
+                                <h6 class="card-titl label  m-0 pt-2 pb-1">Medical Specialties Hospital or Clinic is equipped to handle</h6>
+                                <p class="small fst-italic">
+
+                                    <span class="">{{current_user.providers_user.specialties}}</span>
+                                </p>
+
+                                <h5 class="card-title">Profile Details</h5>
+
+                                <div class="row">
+                                    {% if current_user.has_role('admin') %}
+                                    <div class="col-lg-3 col-md-4 label "><i class="bi bi-person-fill"></i> Administrator</div>
+                                    {% else %}
+                                    <div class="col-lg-3 col-md-4 label ">Full Name</div>
+                                    {% endif %}
+                                    <div class="col-lg-9 col-md-8">{{current_user.first_name}} {{current_user.middle_name}} {{current_user.last_name}}</div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 label"><i class="ri ri-hotel-bed-fill"></i> Hospital</div>
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.providers_user %} {{current_user.providers_user.organization_name}} {% else %} No Hospital or Clinic {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    {% if current_user.has_role('admin') %}
+                                    <div class="col-lg-3 col-md-4 label ">Type</div>
+                                    {% else %}
+                                    <div class="col-lg-3 col-md-4 label">Job</div>
+                                    {% endif %}
+
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.has_role('admin') %}
+                                        <!-- checked -->
+                                        {% if current_user.providers_user %}
+                                        <!-- checked -->
+                                        {{current_user.providers_user.ownership}}
+                                        <!-- checked -->
+                                        {% else %}
+                                        <!-- checked -->
+                                        <span class="text-muted">...</span> <br> {% endif %}
+                                        <!-- checked -->
+                                        {% else %}
+                                        <!-- checked -->
+                                        {% if current_user.user_type %} {{current_user.user_type}}
+                                        <!-- checked -->
+                                        {% else %}
+                                        <span class="text-muted">...</span> <br>
+                                        <!-- checked -->
+                                        {% endif %}
+                                        <!-- checked -->
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 label"><i class="bi bi-globe"></i> Country</div>
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.providers_user %} {{current_user.providers_user.providers_address[0].country}}, {{current_user.providers_user.providers_address[0].county}}
+                                        <!-- else -->
+                                        {% else %}
+                                        <!-- No Address Country -->
+                                        <span class="text-muted">...</span> {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 label"><i class="bi bi-geo-alt-fill"></i> Address</div>
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.providers_user %} {{current_user.providers_user.providers_address[0].address_one}} <br>{{current_user.providers_user.providers_address[0].address_two}} {% else %} <span class="text-muted">...</span>                                        <br> {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 label"><i class="ri ri-phone-fill"></i> Phone</div>
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.providers_user %} (+231) {{current_user.providers_user.providers_address[0].phone_number_one}} <br> (+231) {{current_user.providers_user.providers_address[0].phone_number_two}} {% else %}
+                                        <span class="text-muted">...</span> <br>
+                                        <span class="text-muted">...</span> {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 label">Email</div>
+                                    <div class="col-lg-9 col-md-8">
+                                        {% if current_user.providers_user %} {{current_user.providers_user.providers_address[0].email_address}} {% else %}
+                                        <span class="text-muted">...</span> {% endif %}
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
+
+                                <!-- Profile Edit Form -->
+                                <form method="post">
+                                    {{UpdateRegistrationForm.hidden_tag()}}
+                                    <div class="row mb-3">
+                                        <!-- <label for="profileImage" class="col-md-4 col-lg-3 col-form-label">Profile Image</label> -->
+                                        <!--? ..... -->
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.organization_name.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.organization_name.errors %} {{UpdateRegistrationForm.organization_name(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.organization_name.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.organization_name(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <style>
+                                            .form-control {
+                                                list-style: none;
+                                            }
+                                            
+                                            .profile .profile-edit label {
+                                                font-weight: normal !important;
+                                                color: rgb(0, 0, 0) !important;
+                                            }
+                                        </style>
+
+                                        <div class="col-md-12">
+                                            <div class=" ">
+                                                {{UpdateRegistrationForm.specialties.label(class="form-label")}} {% if UpdateRegistrationForm.specialties.errors %} {{UpdateRegistrationForm.specialties(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.specialties.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.specialties(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.ownership.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.ownership.errors %} {{UpdateRegistrationForm.ownership(class="form-select invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.ownership.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.ownership(class="form-select", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.country.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.country.errors %} {{UpdateRegistrationForm.country(class="form-select invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.country.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.country(class="form-select", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.city_town.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.city_town.errors %} {{UpdateRegistrationForm.city_town(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.city_town.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.city_town(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.address_one.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.address_one.errors %} {{UpdateRegistrationForm.address_one(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.address_one.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.address_one(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.address_two.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.address_two.errors %} {{UpdateRegistrationForm.address_two(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.address_two.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.address_two(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.accreditation.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.accreditation.errors %} {{UpdateRegistrationForm.accreditation(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.accreditation.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.accreditation(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.email_address.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.email_address.errors %} {{UpdateRegistrationForm.email_address(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.email_address.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.email_address(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.phone_number_one.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.phone_number_one.errors %} {{UpdateRegistrationForm.phone_number_one(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.phone_number_one.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.phone_number_one(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.phone_number_two.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.phone_number_two.errors %} {{UpdateRegistrationForm.phone_number_two(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.phone_number_two.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.phone_number_two(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.first_name.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.first_name.errors %} {{UpdateRegistrationForm.first_name(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.first_name.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.first_name(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.middle_name.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.middle_name.errors %} {{UpdateRegistrationForm.middle_name(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.middle_name.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.middle_name(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.last_name.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.last_name.errors %} {{UpdateRegistrationForm.last_name(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.last_name.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.last_name(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.date_of_birth.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.date_of_birth.errors %} {{UpdateRegistrationForm.date_of_birth(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.date_of_birth.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.date_of_birth(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.gender.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.gender.errors %} {{UpdateRegistrationForm.gender(class="form-select invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.gender.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.gender(class="form-select", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--? FACEBOOK -->
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.facebook.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.facebook.errors %} {{UpdateRegistrationForm.facebook(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.facebook.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.facebook(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--? TWITTER -->
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.twitter.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.twitter.errors %} {{UpdateRegistrationForm.twitter(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.twitter.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.twitter(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--? LINKEDIN -->
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.linkedin.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.linkedin.errors %} {{UpdateRegistrationForm.linkedin(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.linkedin.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.linkedin(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--? INSTAGRAM -->
+                                    <div class="row mb-3">
+                                        {{UpdateRegistrationForm.instagram.label(class="col-md-4 col-lg-3 col-form-label")}}
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="">
+                                                {% if UpdateRegistrationForm.instagram.errors %} {{UpdateRegistrationForm.instagram(class="form-control invalid-feedback is-invalid")}}
+                                                <div class="invalid-feedback">
+                                                    {% for error in UpdateRegistrationForm.instagram.errors %}
+                                                    <span>{{error}}</span> {% endfor %}
+                                                </div>
+                                                {% else %} {{UpdateRegistrationForm.instagram(class="form-control", placeholder="...")}} {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-primary col-6">Save Changes</button>
+                                    </div>
+                                </form>
+                                <!-- End Profile Edit Form -->
+
+                            </div>
+
+                            <div class="tab-pane fade pt-3" id="profile-settings">
+
+                                <!-- Settings Form -->
+                                <form>
+
+                                    <div class="row mb-3">
+                                        <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Email Notifications</label>
+                                        <div class="col-md-8 col-lg-9">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="changesMade" checked>
+                                                <label class="form-check-label" for="changesMade">
+                              Changes made to your account
+                            </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="newProducts" checked>
+                                                <label class="form-check-label" for="newProducts">
+                              Information on new products and services
+                            </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="proOffers">
+                                                <label class="form-check-label" for="proOffers">
+                              Marketing and promo offers
+                            </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="securityNotify" checked disabled>
+                                                <label class="form-check-label" for="securityNotify">
+                              Security alerts
+                            </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    </div>
+                                </form>
+                                <!-- End settings Form -->
+
+                            </div>
+
+                            <div class="tab-pane fade pt-3" id="profile-change-password">
+                                <!-- Change Password Form -->
+                                <form>
+
+                                    <div class="row mb-3">
+                                        <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">Current Password</label>
+                                        <div class="col-md-8 col-lg-9">
+                                            <input name="password" type="password" class="form-control" id="currentPassword">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <label for="newPassword" class="col-md-4 col-lg-3 col-form-label">New Password</label>
+                                        <div class="col-md-8 col-lg-9">
+                                            <input name="newpassword" type="password" class="form-control" id="newPassword">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">Re-enter New Password</label>
+                                        <div class="col-md-8 col-lg-9">
+                                            <input name="renewpassword" type="password" class="form-control" id="renewPassword">
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-primary">Change Password</button>
+                                    </div>
+                                </form>
+                                <!-- End Change Password Form -->
+
+                            </div>
+
+                        </div>
+                        <!-- End Bordered Tabs -->
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xl-4">
+
+
+
+            </div>
+        </div>
+    </section>
+</main>
+<!-- End #main -->
+{% endblock content %}

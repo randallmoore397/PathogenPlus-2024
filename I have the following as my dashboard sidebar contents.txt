@@ -1,0 +1,58 @@
+I have the following as my dashboard sidebar contents:
+
+-Pattern Recognition
+-Anomaly Detection
+-Predictive Analytics
+
+
+Real-time alerts
+-Disease Detection
+-Geographic Targeting
+-Severity Levels
+-Information Sharing
+
+
+Telemedicine
+-Telemetry Data Entry
+-Telemetry Results
+
+
+Laboratory Test
+-Test Data Entry
+-Laboratory Test Results
+
+Doctors
+
+Reporting & Analytics
+-Data Visualization
+-Predictive Analytics
+-Case Management
+
+
+Women & Children
+- Virtual consultations
+- Symptom Tracking
+- Prescriptions
+
+
+Medical Referral
+
+Financial Analysis
+
+
+What am I putting under "Medical Referral", "Financial Analysis", "Doctors" and "Telemedicine" ?
+Help me, this is real world project that am working on.
+
+#######################################################
+How to add backgtound shapes on login page.
+I am build a login page for my pathogen pulse application which is a desease surveillance application.
+I want place shaps in the background on the login page. shapes like viruses or medical instrument like injections
+
+######################################################
+
+How can I turn my registration page into a step-by-step page. I mean with next button.
+
+
+
+14th Road, Katata City
+

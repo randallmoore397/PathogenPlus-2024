@@ -1,0 +1,227 @@
+{% extends "provider/hospital-admin-layout.html" %} {% block content %}
+<main id="main" class="main">
+
+    <div class="row">
+        <div class="col-lg-6 col-md-12">
+            <style>
+                .organ-name {
+                    /* font-size: 100%; */
+                    font-size: 10fr;
+                    /* font-size: 5ex; */
+                }
+            </style>
+            <div class="card">
+                <div class="card-header pt-0 pb-0 pl-2 pr-2 mb-2 mt-0 mb-0">
+                    <div class="text-center p-3">
+                        <span class="card-title text-uppercase organ-name"><b>{{current_user.providers_user.organization_name}}</b></span> <br>
+                        <small class="card-titl text-capitalize">Create Account for Employee</small>
+                    </div>
+                    <!-- <h5 class="card-title text-center text-capitalize"></h5> -->
+                </div>
+                <div class="card-body">
+
+
+                    <!-- General Form Elements -->
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {{createAccountForm.hidden_tag()}}
+                        <!--? FIRST NAME -->
+                        <div class="row mb-3">
+                            {{createAccountForm.first_name.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.first_name.errors %} {{createAccountForm.first_name(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.first_name.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.first_name(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+
+                        </div>
+                        <!--? MIDDLE NAME -->
+                        <div class="row mb-3">
+                            {{createAccountForm.middle_name.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.middle_name.errors %} {{createAccountForm.middle_name(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.middle_name.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.middle_name(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+
+                        </div>
+                        <!--? LAST NAME -->
+                        <div class="row mb-3">
+                            {{createAccountForm.last_name.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.last_name.errors %} {{createAccountForm.last_name(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.last_name.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.last_name(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+
+                        </div>
+                        <!--? DATE OF BIRTH -->
+                        <div class="row mb-3">
+                            {{createAccountForm.date_of_birth.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.date_of_birth.errors %} {{createAccountForm.date_of_birth(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.date_of_birth.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.date_of_birth(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <!--? GENDER -->
+                        <div class="row mb-3">
+                            {{createAccountForm.gender.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.gender.errors %} {{createAccountForm.gender(class="form-select invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.gender.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.gender(class="form-select ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <!--? PROFILE PHOTO -->
+                        <div class="row mb-3">
+                            {{createAccountForm.profile.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.profile.errors %} {{createAccountForm.profile(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.profile.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.profile(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <!--? EMAIL ADDRESS -->
+                        <div class="row mb-3">
+                            {{createAccountForm.email_address.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.email_address.errors %} {{createAccountForm.email_address(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.email_address.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.email_address(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <!--? EMPLOYEE -->
+                        <div class="row mb-3">
+                            {{createAccountForm.employee_type.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.employee_type.errors %} {{createAccountForm.employee_type(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.employee_type.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.employee_type(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <!--? CITY TOWN -->
+                        <div class="row mb-3">
+                            {{createAccountForm.city_town.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.city_town.errors %} {{createAccountForm.city_town(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.city_town.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.city_town(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            {{createAccountForm.address_one.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.address_one.errors %} {{createAccountForm.address_one(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.address_one.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.address_one(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            {{createAccountForm.address_two.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.address_two.errors %} {{createAccountForm.address_two(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.address_two.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.address_two(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            {{createAccountForm.phone_number_one.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.phone_number_one.errors %} {{createAccountForm.phone_number_one(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.phone_number_one.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.phone_number_one(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            {{createAccountForm.phone_number_two.label(class="col-sm-3 col-form-label")}}
+                            <div class="col-sm-9">
+                                <!-- <div class=""> -->
+                                {% if createAccountForm.phone_number_two.errors %} {{createAccountForm.phone_number_two(class="form-control invalid-feedback is-invalid")}}
+                                <div class="invalid-feedback">
+                                    {% for error in createAccountForm.phone_number_two.errors %}
+                                    <span>{{error}}</span> {% endfor %}
+                                </div>
+                                {% else %} {{createAccountForm.phone_number_two(class="form-control ", placeholder="...")}} {% endif %}
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-3"></div>
+                            <div class="col-sm-9">
+                                <div class="text-center">
+                                    {{createAccountForm.submit(class="btn btn-primary col-6", placeholder="...")}}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                    <!-- End General Form Elements -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- End #main -->
+{% endblock content %}

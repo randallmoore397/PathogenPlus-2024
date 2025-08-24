@@ -1,0 +1,15 @@
+.btn {
+    border: var(--bs-btn-border-width) solid #808ef5;
+    border-radius: var(--bs-btn-border-radius);
+    background-color: #4154f1;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    color: #fff;
+}
+
+.btn:hover {
+    border: var(--bs-btn-border-width) solid #808ef5;
+    border-radius: var(--bs-btn-border-radius);
+    background-color: #2338fa;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    color: #fff;
+}

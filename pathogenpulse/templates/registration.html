@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"> {% if title %}
+    <title>PathogenPulse | {{title}}</title>
+    {% else %}
+    <title>PathogenPulse | Steps</title>
+    {% endif %}
+
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="../../static/../../static/assets/img/pathogen-logo-4.png" rel="icon">
+    <link href="../../static/../../static/assets/img/pathogen-logo-4.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="{{url_for('static',filename='assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/bootstrap-icons/bootstrap-icons.css')}}assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/bootstrap-icons/bootstrap-icons.css')}}assets/vendor/quill/quill.snow.css" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/quill/quill.bubble.css')}}" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/remixicon/remixicon.css')}}" rel="stylesheet">
+    <link href="{{url_for('static',filename='assets/vendor/simple-datatables/style.css')}}" rel="stylesheet">
+
+    <!-- Template Main CSS File -->
+    <link href="{{url_for('static',filename='assets/css/style.css')}}" rel="stylesheet">
+
+    <link href="{{url_for('static',filename='assets/css/svg-style.css')}}" rel="stylesheet">
+
+    <!-- =======================================================
+  * Template Name: NiceAdmin - v2.5.0
+  * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body>
+    <style>
+        .step {
+            display: none;
+        }
+        
+        .step.active {
+            display: flex;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .navigation-buttons button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .navigation-buttons button:hover {
+            background-color: #0056b3;
+        }
+        
+        .invalid-feedback {
+            display: flex;
+        }
+    </style>
+
+    <main>
+        <div class="container">
+
+            <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12 col-md-6 d-flex flex-column align-items-center justify-content-center">
+
+                            <div class="d-flex justify-content-center py-4">
+                                <a href="{{url_for('accounts.registration')}}" class="logo d-flex align-items-center w-auto">
+                                    <img src="../../static/assets/img/pathogen-logo-4.png" alt="">
+                                    <span class="d-non d-lg-block">PathogenPulse</span>
+                                </a>
+                            </div>
+                            <!-- End Logo -->
+                            <div class="col-lg-6 col-md-6 ">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="mt-4 mb-3">
+                                            <h5 class="card-titl mb-0 pb-0" id="form_header">Registration / Account Creation</h5>
+                                            <small class="text-muted pt-0" id="form_title"></small>
+                                        </div>
+
+
+                                        <!-- Floating Labels Form -->
+                                        <form class="g-3" method="post" id="registrationForm">
+                                            {{registerForm.hidden_tag()}}
+
+                                            <!--? HEALTHCARE PROVIDERS -->
+                                            <div class="step active row">
+                                                <div class="col-md-12">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.organization_name.errors %} {{registerForm.organization_name(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.organization_name.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.organization_name(class="form-control", placeholder="...")}} {% endif %} {{registerForm.organization_name.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? USER TYPE -->
+                                                <div class="col-md-8">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.user_type.errors %} {{registerForm.user_type(class="form-select invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.user_type.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.user_type(class="form-select", placeholder="...")}} {% endif %} {{registerForm.user_type.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? HOSPITAL ID -->
+                                                <div class="col-md-4">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.hospital_id.errors %} {{registerForm.hospital_id(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.hospital_id.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.hospital_id(class="form-control text-dange",disabled="", placeholder="...")}} {% endif %} {{registerForm.hospital_id.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? NUMBER OF BEDS -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.number_of_beds.errors %} {{registerForm.number_of_beds(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.number_of_beds.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.number_of_beds(class="form-control", placeholder="...")}} {% endif %} {{registerForm.number_of_beds.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? NUMBER OF STAFFS -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.number_of_staff.errors %} {{registerForm.number_of_staff(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.number_of_staff.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.number_of_staff(class="form-control", placeholder="...")}} {% endif %} {{registerForm.number_of_staff.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? SPECIALTIES -->
+                                                <style>
+                                                    .form-control {
+                                                        list-style: none;
+                                                    }
+                                                </style>
+                                                <div class="col-md-12">
+                                                    <div class=" ">
+                                                        {{registerForm.specialties.label(class="form-label")}} {% if registerForm.specialties.errors %} {{registerForm.specialties(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.specialties.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.specialties(class="form-control", placeholder="...")}} {% endif %}
+                                                    </div>
+                                                </div>
+                                                <!--? INSURANCE -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.insurance_accepted.errors %} {{registerForm.insurance_accepted(class="form-select invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.insurance_accepted.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.insurance_accepted(class="form-select", placeholder="...")}} {% endif %} {{registerForm.insurance_accepted.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? ACCREDITATION -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.accreditation.errors %} {{registerForm.accreditation(class="form-select invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.accreditation.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.accreditation(class="form-select", placeholder="...")}} {% endif %} {{registerForm.accreditation.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? OWNERSHIP -->
+                                                <div class="col-md-12">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.ownership.errors %} {{registerForm.ownership(class="form-select invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.ownership.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.ownership(class="form-select", placeholder="...")}} {% endif %} {{registerForm.ownership.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? MOBILE NUMBER 1 -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.phone_number_one.errors %} {{registerForm.phone_number_one(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.phone_number_one.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.phone_number_one(class="form-control", placeholder="...")}} {% endif %} {{registerForm.phone_number_one.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? MOBILE NUMBER 2 -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.phone_number_two.errors %} {{registerForm.phone_number_two(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.phone_number_two.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.phone_number_two(class="form-control", placeholder="...")}} {% endif %} {{registerForm.phone_number_two.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="step row">
+                                                <!--? ADDRESS ONE -->
+                                                <div class="col-md-12">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.address_one.errors %} {{registerForm.address_one(class="form-control invalid-feedback is-invalid",style="height: 100px;")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.address_one.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.address_one(class="form-control", placeholder="...",style="height: 100px;")}} {% endif %} {{registerForm.address_one.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? ADDRESS TWO -->
+                                                <div class="col-md-12">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.address_two.errors %} {{registerForm.address_two(class="form-control invalid-feedback is-invalid",style="height: 100px;")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.address_two.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.address_two(class="form-control", placeholder="...",style="height: 100px;")}} {% endif %} {{registerForm.address_two.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? COUNTRY -->
+                                                <div class="col-md-12">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.country.errors %} {{registerForm.country(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.country.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.country(class="form-control", placeholder="...")}} {% endif %} {{registerForm.country.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? COUNTY -->
+                                                <div class="col-md-7">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.county.errors %} {{registerForm.county(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.county.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.county(class="form-control", placeholder="...")}} {% endif %} {{registerForm.county.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? CITY -->
+                                                <div class="col-md-5">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.city_town.errors %} {{registerForm.city_town(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.city_town.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.city_town(class="form-control", placeholder="...")}} {% endif %} {{registerForm.city_town.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="step row">
+
+
+                                                <!--? FIRST NAME  -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.first_name.errors %} {{registerForm.first_name(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.first_name.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.first_name(class="form-control", placeholder="...")}} {% endif %} {{registerForm.first_name.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? MIDDLE NAME  -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.middle_name.errors %} {{registerForm.middle_name(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.middle_name.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.middle_name(class="form-control", placeholder="...")}} {% endif %} {{registerForm.middle_name.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? LAST NAME  -->
+                                                <div class="col-md-8">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.last_name.errors %} {{registerForm.last_name(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.last_name.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.last_name(class="form-control", placeholder="...")}} {% endif %} {{registerForm.last_name.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? GENDER -->
+                                                <div class="col-md-4">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.gender.errors %} {{registerForm.gender(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.gender.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.gender(class="form-control", placeholder="...")}} {% endif %} {{registerForm.gender.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? DATE OF BIRTH -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.date_of_birth.errors %} {{registerForm.date_of_birth(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.date_of_birth.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.date_of_birth(class="form-control", placeholder="...")}} {% endif %} {{registerForm.date_of_birth.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? EMAIL ADDRESS -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.email_address.errors %} {{registerForm.email_address(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.email_address.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.email_address(class="form-control", placeholder="...")}} {% endif %} {{registerForm.email_address.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? PASSWORD -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.password.errors %} {{registerForm.password(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.password.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.password(class="form-control", placeholder="...")}} {% endif %} {{registerForm.password.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                                <!--? PASSWORD CONFIRMATION -->
+                                                <div class="col-md-6">
+                                                    <div class="form-floating mb-3 has-validation">
+                                                        {% if registerForm.confirm_password.errors %} {{registerForm.confirm_password(class="form-control invalid-feedback is-invalid")}}
+                                                        <div class="invalid-feedback">
+                                                            {% for error in registerForm.confirm_password.errors %}
+                                                            <span>{{error}}</span> {% endfor %}
+                                                        </div>
+                                                        {% else %} {{registerForm.confirm_password(class="form-control", placeholder="...")}} {% endif %} {{registerForm.confirm_password.label(class="form-label")}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="text-center">
+                                                    <button id="prevBtn" onclick="nextPrev(-1)" type="reset" class="btn btn-lg btn-secondary  mt-3 col-12 col-lg-5">Previous</button>
+
+
+                                                    <button id="nextBtn" onclick="nextPrev(1)" class="btn btn-lg btn-primary mt-3 col-12 col-lg-6" type="submit"><i class="bi bi-cloud-arrow-up pt-2"></i> Submit Information </button>
+                                                </div>
+                                        </form>
+                                        <!-- End floating Labels Form -->
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="credits ">
+                                    Already have an account ? <a href="{{url_for('authentication.login_page')}}">Login Here</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+            </section>
+
+            </div>
+    </main>
+    <!-- End #main -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center active"><i class="bi bi-arrow-up-short "></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="{{url_for( 'static',filename='assets/vendor/apexcharts/apexcharts.min.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/chart.js/chart.umd.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/echarts/echarts.min.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/quill/quill.min.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/simple-datatables/simple-datatables.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/tinymce/tinymce.min.js' )}} "></script>
+    <script src="{{url_for( 'static',filename='assets/vendor/php-email-form/validate.js' )}} "></script>
+
+    <!-- Template Main JS File -->
+    <script src="{{url_for( 'static',filename='assets/js/main.js' )}} "></script>
+
+
+    <script>
+        let currentStep = 0; // Current step is set to be the first step (0)
+        showStep(currentStep); // Display the current step
+
+        function showStep(n) {
+            // This function will display the specified step of the form
+            let steps = document.getElementsByClassName("step");
+            steps[n].classList.add("active");
+
+            // Fix the Previous/Next buttons:
+            if (n == 0) {
+                document.getElementById("prevBtn").style.display = "none";
+            } else {
+                document.getElementById("prevBtn").style.display = "inline";
+            }
+            if (n == (steps.length - 1)) {
+                document.getElementById("form_header").innerHTML = "Administrator / Personal Information";
+                document.getElementById("form_title").innerHTML = "Create administrative account";
+                document.getElementById("nextBtn").innerHTML = "Submit";
+            } else {
+                document.getElementById("nextBtn").innerHTML = "Next Step";
+            }
+        }
+
+        function nextPrev(n) {
+            // This function will figure out which step to display
+            let steps = document.getElementsByClassName("step");
+
+            // Hide the current step:
+            steps[currentStep].classList.remove("active");
+
+            // Increase or decrease the current step by 1:
+            currentStep = currentStep + n;
+
+            // if you have reached the end of the form:
+            if (currentStep >= steps.length) {
+                // ... the form gets submitted:
+                document.getElementById("registrationForm").submit();
+                return false;
+            }
+
+            // Otherwise, display the correct step:
+            showStep(currentStep);
+        }
+    </script>
+</body>
+
+</html>
